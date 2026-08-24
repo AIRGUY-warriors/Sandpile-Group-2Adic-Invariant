@@ -1,0 +1,390 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     13209,        382]
+NotebookOptionsPosition[     10944,        336]
+NotebookOutlinePosition[     11337,        352]
+CellTagsIndexPosition[     11294,        349]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Set", " ", "up", " ", "a", " ", "simple", " ", "3", "x5", " ", "grid"}], 
+   "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"m", "=", "3"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"n", "=", "5"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Nnodes", "=", 
+     RowBox[{"m", "*", "n"}]}], ";"}], " ", 
+   RowBox[{"(*", 
+    RowBox[{"A", " ", "total", " ", "of", " ", "15", " ", "nodes"}], "*)"}], 
+   "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+    "Print", "[", "\"\<==================================================\>\"",
+      "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+    "Print", "[", "\"\<Objective 1: Construct the reduced Laplacian matrix \
+A\>\"", "]"}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Step", " ", "1"}], ":", 
+     RowBox[{
+     "Generate", " ", "matrix", " ", "A", " ", "directly", " ", "with", " ", 
+      "one", " ", "line", " ", "of", " ", "code"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"A", "=", 
+     RowBox[{
+      RowBox[{"4", "*", 
+       RowBox[{"IdentityMatrix", "[", "Nnodes", "]"}]}], "-", 
+      RowBox[{"AdjacencyMatrix", "[", 
+       RowBox[{"GridGraph", "[", 
+        RowBox[{"{", 
+         RowBox[{"m", ",", "n"}], "}"}], "]"}], "]"}]}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+     "Print", " ", "the", " ", "matrix", " ", "in", " ", "a", " ", "clean"}], 
+     ",", 
+     RowBox[{"readable", " ", "table", " ", "format"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"MatrixForm", "[", "A", "]"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+    "Print", "[", "\"\<==================================================\>\"",
+      "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+    "Print", "[", "\"\<Objective 2: Solve the linear system Aw = 1 exactly \
+over Q\>\"", "]"}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Generate", " ", "the", " ", "all"}], "-", 
+     RowBox[{"ones", " ", "vector", " ", "for", " ", "the", " ", "right"}], "-", 
+     RowBox[{"hand", " ", "side"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"b", "=", 
+     RowBox[{"ConstantArray", "[", 
+      RowBox[{"1", ",", "Nnodes"}], "]"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Step", " ", "2"}], ":", 
+     RowBox[{"Solve", " ", "the", " ", "equation", " ", "for", " ", "w"}]}], 
+    "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"w", "=", 
+     RowBox[{"LinearSolve", "[", 
+      RowBox[{"A", ",", "b"}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Print", " ", "the", " ", "exact", " ", "fractional", " ", "results"}], 
+    "*)"}], "\[IndentingNewLine]", "w"}]}]], "Input",
+ CellChangeTimes->{{3.983156238909809*^9, 3.9831562389131413`*^9}, {
+   3.9831566852874727`*^9, 3.983156686574863*^9}, {3.983156747372943*^9, 
+   3.983156749625386*^9}, {3.98316528030214*^9, 3.983165281904958*^9}, 
+   3.983170630894207*^9},ExpressionUUID->"f13bab86-c4fc-48db-9e91-\
+d2ea17d708f1"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"==================================================\"\>"], \
+"Print",
+ CellChangeTimes->{3.983156763803797*^9, 3.98316528562376*^9},
+ CellLabel->
+  "During evaluation of \
+In[99]:=",ExpressionUUID->"e7bc5653-39b2-4b12-aa05-b50a122c03fc"],
+
+Cell[BoxData["\<\"Objective 1: Construct the reduced Laplacian matrix \
+A\"\>"], "Print",
+ CellChangeTimes->{3.983156763803797*^9, 3.983165285624299*^9},
+ CellLabel->
+  "During evaluation of \
+In[99]:=",ExpressionUUID->"c6e7710a-0ec7-4d77-bbfa-530e7a76a1e6"]
+}, Open  ]],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {"4", 
+      RowBox[{"-", "1"}], "0", 
+      RowBox[{"-", "1"}], "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", 
+      "0"},
+     {
+      RowBox[{"-", "1"}], "4", 
+      RowBox[{"-", "1"}], "0", 
+      RowBox[{"-", "1"}], "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"},
+     {"0", 
+      RowBox[{"-", "1"}], "4", "0", "0", 
+      RowBox[{"-", "1"}], "0", "0", "0", "0", "0", "0", "0", "0", "0"},
+     {
+      RowBox[{"-", "1"}], "0", "0", "4", 
+      RowBox[{"-", "1"}], "0", 
+      RowBox[{"-", "1"}], "0", "0", "0", "0", "0", "0", "0", "0"},
+     {"0", 
+      RowBox[{"-", "1"}], "0", 
+      RowBox[{"-", "1"}], "4", 
+      RowBox[{"-", "1"}], "0", 
+      RowBox[{"-", "1"}], "0", "0", "0", "0", "0", "0", "0"},
+     {"0", "0", 
+      RowBox[{"-", "1"}], "0", 
+      RowBox[{"-", "1"}], "4", "0", "0", 
+      RowBox[{"-", "1"}], "0", "0", "0", "0", "0", "0"},
+     {"0", "0", "0", 
+      RowBox[{"-", "1"}], "0", "0", "4", 
+      RowBox[{"-", "1"}], "0", 
+      RowBox[{"-", "1"}], "0", "0", "0", "0", "0"},
+     {"0", "0", "0", "0", 
+      RowBox[{"-", "1"}], "0", 
+      RowBox[{"-", "1"}], "4", 
+      RowBox[{"-", "1"}], "0", 
+      RowBox[{"-", "1"}], "0", "0", "0", "0"},
+     {"0", "0", "0", "0", "0", 
+      RowBox[{"-", "1"}], "0", 
+      RowBox[{"-", "1"}], "4", "0", "0", 
+      RowBox[{"-", "1"}], "0", "0", "0"},
+     {"0", "0", "0", "0", "0", "0", 
+      RowBox[{"-", "1"}], "0", "0", "4", 
+      RowBox[{"-", "1"}], "0", 
+      RowBox[{"-", "1"}], "0", "0"},
+     {"0", "0", "0", "0", "0", "0", "0", 
+      RowBox[{"-", "1"}], "0", 
+      RowBox[{"-", "1"}], "4", 
+      RowBox[{"-", "1"}], "0", 
+      RowBox[{"-", "1"}], "0"},
+     {"0", "0", "0", "0", "0", "0", "0", "0", 
+      RowBox[{"-", "1"}], "0", 
+      RowBox[{"-", "1"}], "4", "0", "0", 
+      RowBox[{"-", "1"}]},
+     {"0", "0", "0", "0", "0", "0", "0", "0", "0", 
+      RowBox[{"-", "1"}], "0", "0", "4", 
+      RowBox[{"-", "1"}], "0"},
+     {"0", "0", "0", "0", "0", "0", "0", "0", "0", "0", 
+      RowBox[{"-", "1"}], "0", 
+      RowBox[{"-", "1"}], "4", 
+      RowBox[{"-", "1"}]},
+     {"0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", 
+      RowBox[{"-", "1"}], "0", 
+      RowBox[{"-", "1"}], "4"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{3.983156763805957*^9, 3.983165285625148*^9},
+ CellLabel->
+  "Out[105]//MatrixForm=",ExpressionUUID->"b43edf9f-a545-4343-a50e-\
+5eb18ca0a914"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"==================================================\"\>"], \
+"Print",
+ CellChangeTimes->{3.983156763803797*^9, 3.983165285626522*^9},
+ CellLabel->
+  "During evaluation of \
+In[99]:=",ExpressionUUID->"f06f31bb-7865-4631-906d-bf84e10b7056"],
+
+Cell[BoxData["\<\"Objective 2: Solve the linear system Aw = 1 exactly over \
+Q\"\>"], "Print",
+ CellChangeTimes->{3.983156763803797*^9, 3.983165285627056*^9},
+ CellLabel->
+  "During evaluation of \
+In[99]:=",ExpressionUUID->"88b65cc5-a16e-4a25-87bc-830c01eb98d8"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   FractionBox["1053", "1358"], ",", 
+   FractionBox["678", "679"], ",", 
+   FractionBox["1053", "1358"], ",", 
+   FractionBox["107", "97"], ",", 
+   FractionBox["140", "97"], ",", 
+   FractionBox["107", "97"], ",", 
+   FractionBox["1621", "1358"], ",", 
+   FractionBox["1065", "679"], ",", 
+   FractionBox["1621", "1358"], ",", 
+   FractionBox["107", "97"], ",", 
+   FractionBox["140", "97"], ",", 
+   FractionBox["107", "97"], ",", 
+   FractionBox["1053", "1358"], ",", 
+   FractionBox["678", "679"], ",", 
+   FractionBox["1053", "1358"]}], "}"}]], "Output",
+ CellChangeTimes->{3.983156763805957*^9, 3.9831652856277122`*^9},
+ CellLabel->
+  "Out[110]=",ExpressionUUID->"396e39b1-0993-4ea7-83a2-fadde0244c4f"]
+}, Open  ]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.983156755335878*^9, 
+  3.983156755338256*^9}},ExpressionUUID->"0a889fc7-84a0-4df1-b411-\
+20e5e6480eb7"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.9831567534129887`*^9, 
+  3.983156753416209*^9}},ExpressionUUID->"1ef8cddc-9bfb-461d-ac7b-\
+7bb74cffa007"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.983156243281114*^9, {3.983156708974881*^9, 
+   3.983156735328051*^9}},ExpressionUUID->"10198c31-309f-4b5e-9af6-\
+66a6ca1ef7eb"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.983156243281114*^9, {3.983156708974881*^9, 
+   3.983156733011455*^9}},ExpressionUUID->"05b8ade8-8c46-47a3-802c-\
+baa270c62636"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.983156243281114*^9, {3.983156708974881*^9, 
+   3.983156730709074*^9}},ExpressionUUID->"f55bc345-5d0f-411b-a168-\
+3a4eb00162cf"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.983156243281114*^9, {3.983156708974881*^9, 
+   3.983156726225532*^9}},ExpressionUUID->"2591b168-4312-4cfd-8754-\
+bc713fd1f1aa"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.983156243281114*^9, {3.983156708974881*^9, 
+   3.983156712140023*^9}},ExpressionUUID->"a946bdeb-0786-44b9-9f69-\
+36dcab64d60f"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{3.9831562432816267`*^9, 
+  3.983156706482767*^9},ExpressionUUID->"7d808965-da34-40b1-8d3e-\
+1c5bc0ad7c6a"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.9831567021365213`*^9, 
+  3.9831567027329693`*^9}},ExpressionUUID->"fdfeed5d-c7e1-4931-ab54-\
+0925fbe2c189"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{3.9831562432835617`*^9, 
+  3.983156699618029*^9},ExpressionUUID->"d652b2b4-4ecf-42f6-938d-\
+b454b03dcaa0"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{3.983156243284189*^9, 
+  3.983156696930462*^9},ExpressionUUID->"073a8528-fd69-4800-9c06-\
+cd0e697c1d98"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.9831566932114973`*^9, 
+  3.983156693212469*^9}},ExpressionUUID->"f3423772-2fa5-44ec-9e43-\
+0e2470fee4a3"]
+},
+WindowSize->{808, 759},
+WindowMargins->{{112, Automatic}, {Automatic, 15}},
+FrontEndVersion->"14.3 for Mac OS X ARM (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"485bb14c-e288-461e-a313-8645893707f5"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 3141, 83, 519, "Input",ExpressionUUID->"f13bab86-c4fc-48db-9e91-d2ea17d708f1"],
+Cell[CellGroupData[{
+Cell[3742, 109, 254, 5, 23, "Print",ExpressionUUID->"e7bc5653-39b2-4b12-aa05-b50a122c03fc"],
+Cell[3999, 116, 258, 5, 23, "Print",ExpressionUUID->"c6e7710a-0ec7-4d77-bbfa-530e7a76a1e6"]
+}, Open  ]],
+Cell[4272, 124, 2814, 77, 283, "Output",ExpressionUUID->"b43edf9f-a545-4343-a50e-5eb18ca0a914"],
+Cell[CellGroupData[{
+Cell[7111, 205, 255, 5, 23, "Print",ExpressionUUID->"f06f31bb-7865-4631-906d-bf84e10b7056"],
+Cell[7369, 212, 263, 5, 23, "Print",ExpressionUUID->"88b65cc5-a16e-4a25-87bc-830c01eb98d8"]
+}, Open  ]],
+Cell[7647, 220, 749, 20, 46, "Output",ExpressionUUID->"396e39b1-0993-4ea7-83a2-fadde0244c4f"]
+}, Open  ]],
+Cell[8411, 243, 152, 3, 29, "Input",ExpressionUUID->"0a889fc7-84a0-4df1-b411-20e5e6480eb7"],
+Cell[CellGroupData[{
+Cell[8588, 250, 154, 3, 29, "Input",ExpressionUUID->"1ef8cddc-9bfb-461d-ac7b-7bb74cffa007"],
+Cell[CellGroupData[{
+Cell[8767, 257, 228, 6, 23, "Print",ExpressionUUID->"10198c31-309f-4b5e-9af6-66a6ca1ef7eb"],
+Cell[8998, 265, 228, 6, 23, "Print",ExpressionUUID->"05b8ade8-8c46-47a3-802c-baa270c62636"],
+Cell[9229, 273, 228, 6, 23, "Print",ExpressionUUID->"f55bc345-5d0f-411b-a168-3a4eb00162cf"],
+Cell[9460, 281, 228, 6, 23, "Print",ExpressionUUID->"2591b168-4312-4cfd-8754-bc713fd1f1aa"],
+Cell[9691, 289, 228, 6, 23, "Print",ExpressionUUID->"a946bdeb-0786-44b9-9f69-36dcab64d60f"],
+Cell[9922, 297, 202, 5, 23, "Print",ExpressionUUID->"7d808965-da34-40b1-8d3e-1c5bc0ad7c6a"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[10173, 308, 156, 3, 29, "Input",ExpressionUUID->"fdfeed5d-c7e1-4931-ab54-0925fbe2c189"],
+Cell[CellGroupData[{
+Cell[10354, 315, 202, 5, 23, "Print",ExpressionUUID->"d652b2b4-4ecf-42f6-938d-b454b03dcaa0"],
+Cell[10559, 322, 200, 5, 23, "Print",ExpressionUUID->"073a8528-fd69-4800-9c06-cd0e697c1d98"]
+}, Open  ]]
+}, Open  ]],
+Cell[10786, 331, 154, 3, 29, "Input",ExpressionUUID->"f3423772-2fa5-44ec-9e43-0e2470fee4a3"]
+}
+]
+*)
+

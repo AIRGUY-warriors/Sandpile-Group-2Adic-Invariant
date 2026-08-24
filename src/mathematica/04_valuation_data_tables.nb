@@ -1,0 +1,206 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[      6741,        196]
+NotebookOptionsPosition[      6261,        179]
+NotebookOutlinePosition[      6654,        195]
+CellTagsIndexPosition[      6611,        192]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"AnalyzeGrid", "[", 
+    RowBox[{"m_", ",", "n_"}], "]"}], ":=", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+      "Nnodes", ",", "A", ",", "b", ",", "w", ",", "dens", ",", "L", ",", 
+       "v2"}], "}"}], ",", 
+     RowBox[{
+      RowBox[{"Nnodes", "=", 
+       RowBox[{"m", "*", "n"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"A", "=", 
+       RowBox[{
+        RowBox[{"4", "*", 
+         RowBox[{"IdentityMatrix", "[", "Nnodes", "]"}]}], "-", 
+        RowBox[{"AdjacencyMatrix", "[", 
+         RowBox[{"GridGraph", "[", 
+          RowBox[{"{", 
+           RowBox[{"m", ",", "n"}], "}"}], "]"}], "]"}]}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"b", "=", 
+       RowBox[{"ConstantArray", "[", 
+        RowBox[{"1", ",", "Nnodes"}], "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"w", "=", 
+       RowBox[{"LinearSolve", "[", 
+        RowBox[{"A", ",", "b"}], "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"dens", "=", 
+       RowBox[{"Denominator", "[", "w", "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"L", "=", 
+       RowBox[{"Apply", "[", 
+        RowBox[{"LCM", ",", "dens"}], "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"v2", "=", 
+       RowBox[{"IntegerExponent", "[", 
+        RowBox[{"L", ",", "2"}], "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"Return", "[", 
+       RowBox[{"{", 
+        RowBox[{"L", ",", "v2"}], "}"}], "]"}], ";"}]}], "]"}]}], 
+  "\[IndentingNewLine]", "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"testVals", "=", 
+   RowBox[{"{", 
+    RowBox[{
+    "3", ",", "5", ",", "7", ",", "9", ",", "11", ",", "13", ",", "15"}], 
+    "}"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"results", "=", 
+    RowBox[{"{", "}"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"For", "[", 
+    RowBox[{
+     RowBox[{"i", "=", "1"}], ",", 
+     RowBox[{"i", "<=", 
+      RowBox[{"Length", "[", "testVals", "]"}]}], ",", 
+     RowBox[{"i", "++"}], ",", 
+     RowBox[{"For", "[", 
+      RowBox[{
+       RowBox[{"j", "=", "i"}], ",", 
+       RowBox[{"j", "<=", 
+        RowBox[{"Length", "[", "testVals", "]"}]}], ",", 
+       RowBox[{"j", "++"}], ",", 
+       RowBox[{
+        RowBox[{"m", "=", 
+         RowBox[{"testVals", "[", 
+          RowBox[{"[", "i", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"n", "=", 
+         RowBox[{"testVals", "[", 
+          RowBox[{"[", "j", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"LVal", ",", "v2Val"}], "}"}], "=", 
+         RowBox[{"AnalyzeGrid", "[", 
+          RowBox[{"m", ",", "n"}], "]"}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"AppendTo", "[", 
+         RowBox[{"results", ",", 
+          RowBox[{"{", 
+           RowBox[{"m", ",", "n", ",", "LVal", ",", "v2Val"}], "}"}]}], "]"}],
+         ";"}]}], "]"}]}], "]"}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"header", "=", 
+    RowBox[{"{", 
+     RowBox[{"\"\<m\>\"", ",", "\"\<n\>\"", ",", "\"\<L(m,n)\>\"", 
+      ",", "\"\<v2(L)\>\""}], "}"}]}], ";"}], "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"finalTable", "=", 
+    RowBox[{"Prepend", "[", 
+     RowBox[{"results", ",", "header"}], "]"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\n", 
+ RowBox[{"Print", "[", 
+  RowBox[{"Grid", "[", 
+   RowBox[{"finalTable", ",", 
+    RowBox[{"Alignment", "->", "Left"}], ",", 
+    RowBox[{"Spacings", "->", 
+     RowBox[{"{", 
+      RowBox[{"4", ",", "1"}], "}"}]}], ",", 
+    RowBox[{"Dividers", "->", 
+     RowBox[{"{", 
+      RowBox[{"None", ",", 
+       RowBox[{"{", 
+        RowBox[{"2", "->", "True"}], "}"}]}], "}"}]}]}], " ", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Draws", " ", "a", " ", "clean", " ", "line", " ", "under", " ", "the", " ",
+      "header"}], "*)"}], "]"}], "]"}]}], "Input",
+ CellChangeTimes->{{3.987495846584401*^9, 3.9874959177718763`*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"d4a239e9-3ec2-4dc0-b610-495c2d46ada7"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {"\<\"m\"\>", "\<\"n\"\>", "\<\"L(m,n)\"\>", "\<\"v2(L)\"\>"},
+    {"3", "3", "16", "4"},
+    {"3", "5", "1358", "1"},
+    {"3", "7", "7426", "1"},
+    {"3", "9", "163534", "1"},
+    {"3", "11", "225424", "4"},
+    {"3", "13", "19893902", "1"},
+    {"3", "15", "109736962", "1"},
+    {"5", "5", "104", "3"},
+    {"5", "7", "1452866", "1"},
+    {"5", "9", "49704772", "2"},
+    {"5", "11", "427999502", "1"},
+    {"5", "13", "59111086996", "2"},
+    {"5", "15", "2042756697602", "1"},
+    {"7", "7", "544", "5"},
+    {"7", "9", "16236962114", "1"},
+    {"7", "11", "18745949342", "1"},
+    {"7", "13", "192368835137218", "1"},
+    {"7", "15", "84913448560574", "1"},
+    {"9", "9", "146248", "3"},
+    {"9", "11", "1877725573575502", "1"},
+    {"9", "13", "649865536522502324", "2"},
+    {"9", "15", "226038467458052163074", "1"},
+    {"11", "11", "7889840", "4"},
+    {"11", "13", "2241426512708006125838", "1"},
+    {"11", "15", "1240065233377720567245826", "1"},
+    {"13", "13", "21863100232", "3"},
+    {"13", "15", "123732673147496318018585918", "1"},
+    {"15", "15", "94961127488", "6"}
+   },
+   AutoDelete->False,
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxDividers->{"Columns" -> {{None}}, "RowsIndexed" -> {2 -> True}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{4}}, "Rows" -> {{1}}}],
+  "Grid"]], "Print",
+ CellChangeTimes->{3.9874959201385517`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"96b8fabc-34d2-4d5e-9592-050993f30846"]
+}, Open  ]]
+},
+WindowSize->{1246, 764},
+WindowMargins->{{106, Automatic}, {Automatic, 3}},
+FrontEndVersion->"14.3 for Mac OS X ARM (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"b0bc482c-5eda-4b13-8423-eb65731787ce"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 4084, 111, 478, "Input",ExpressionUUID->"d4a239e9-3ec2-4dc0-b610-495c2d46ada7"],
+Cell[4663, 135, 1582, 41, 664, "Print",ExpressionUUID->"96b8fabc-34d2-4d5e-9592-050993f30846"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+
