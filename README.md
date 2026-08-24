@@ -1,29 +1,30 @@
 # 2-Adic Valuations of a Sandpile Group Invariant on Wired Rectangular Grids
 
-Computational experiments and algebraic results for the denominator invariant arising from the discrete Poisson equation on wired rectangular grids.
+Computational and algebraic study of a denominator invariant arising from the discrete Poisson equation on wired rectangular grids.
 
 **Author:** Hankun He (何韩坤)  
 **Institution:** Guangdong Technion-Israel Institute of Technology
 
 ## Overview
 
-Let \(A_{m,n}\) be the reduced Laplacian of the wired \(m \times n\) rectangular grid. For the all-ones vector \(\mathbf{1}\), consider the exact rational solution
+Let $A_{m,n}$ denote the reduced Laplacian of the wired $m \times n$ rectangular grid. For the all-ones vector $\mathbf{1}$, consider the exact rational solution
 
 $$
 w^{(m,n)} = A_{m,n}^{-1}\mathbf{1}.
 $$
 
-Write every coordinate of \(w^{(m,n)}\) in lowest terms and define
+Write each coordinate of $w^{(m,n)}$ in lowest terms. The denominator invariant is defined by
 
 $$
 L(m,n)
-= \operatorname{lcm}\left\{
-\operatorname{den}\left(w_x^{(m,n)}\right)
-: x \in V_{m,n}
+=
+\mathrm{lcm}\left\{
+\mathrm{den}\left(w_x^{(m,n)}\right)
+:\ x \in V_{m,n}
 \right\}.
 $$
 
-Equivalently, \(L(m,n)\) is the order of the class \([\mathbf{1}]\) in the sandpile group
+Equivalently, $L(m,n)$ is the order of the class $[\mathbf{1}]$ in the sandpile group
 
 $$
 \mathcal{S}(G_{m,n})
@@ -31,33 +32,41 @@ $$
 \mathbb{Z}^{mn}/A_{m,n}\mathbb{Z}^{mn}.
 $$
 
-This repository studies the 2-adic valuation \(\nu_2(L(m,n))\), with particular emphasis on grids whose side lengths are odd. It contains exact Mathematica computations, experimental Python tools for 2-adic calculations, generated data and visualizations, and a report presenting the main conjectures and proofs.
+This repository studies the 2-adic valuation $\nu_2(L(m,n))$, with particular emphasis on grids whose side lengths are odd. It contains:
+
+- exact rational computations in Mathematica;
+- experimental 2-adic modular calculations in Python;
+- generated valuation tables and heatmaps;
+- algebraic proofs for selected families; and
+- a conjectural formula for general odd rectangles.
 
 ## Mathematical Setup
 
-The non-sink vertices are
+The non-sink vertices of the grid are
 
 $$
-V_{m,n}=\{1,\ldots,m\}\times\{1,\ldots,n\}.
+V_{m,n}
+=
+\{1,\ldots,m\}\times\{1,\ldots,n\}.
 $$
 
-Every non-sink vertex has total degree four. Missing boundary neighbors are replaced by edges to a single sink vertex. After deleting the sink row and column, the reduced Laplacian is
+Every non-sink vertex has total degree four. At the boundary, each missing neighbor is replaced by an edge to a single sink vertex. After deleting the row and column corresponding to the sink, the reduced Laplacian is
 
 $$
 A_{m,n}=4I-D_{m,n},
 $$
 
-where \(D_{m,n}\) is the adjacency matrix of the ordinary \(m \times n\) grid.
+where $D_{m,n}$ is the adjacency matrix of the ordinary $m \times n$ grid.
 
-The matrix \(A_{m,n}\) has integer entries, but the solution of
+Although $A_{m,n}$ has integer entries, the solution of
 
 $$
 A_{m,n}w=\mathbf{1}
 $$
 
-is generally rational. The invariant \(L(m,n)\) measures the common denominator required to make the entire solution integral.
+is generally rational. The invariant $L(m,n)$ is the smallest positive integer for which $L(m,n)w$ is an integer vector.
 
-## Main Results and Experimental Findings
+## Main Results and Findings
 
 ### 1. Odd square grids
 
@@ -67,11 +76,11 @@ $$
 \nu_2(L(n,n))=\nu_2(n+1)+2.
 $$
 
-This identity is used as a consistency check for the exact computations.
+This relation is used as a consistency check for the exact computations.
 
 ### 2. Conjecture for odd rectangular grids
 
-For odd \(m,n\), define
+For odd positive integers $m$ and $n$, define
 
 $$
 v_m=\nu_2(m+1),
@@ -79,35 +88,38 @@ v_m=\nu_2(m+1),
 v_n=\nu_2(n+1).
 $$
 
-The computational data supports the following conjecture:
+The computational evidence supports the following conjecture:
 
 $$
 \nu_2(L(m,n))=
 \begin{cases}
-1, & v_m\ne v_n,\\[4pt]
-2, & v_m=v_n=1 \text{ and } m\ne n,\\[4pt]
+1, & v_m \ne v_n, \\
+2, & v_m=v_n=1 \text{ and } m\ne n, \\
 v_m+2, & v_m=v_n\ge 2.
 \end{cases}
 $$
 
-The last case includes odd squares. The square law may also be stated separately as
-\(\nu_2(L(n,n))=\nu_2(n+1)+2\).
+The third case includes odd square grids. Equivalently, the square case can be stated separately as
 
-This formula is presented as a **conjecture supported by exact small-grid data and larger 2-adic computational checks**, not as a complete theorem for all odd rectangles.
+$$
+\nu_2(L(n,n))=\nu_2(n+1)+2.
+$$
 
-### 3. A Fibonacci formula for \(2 \times n\) grids
+This rectangular formula is a **conjecture supported by exact small-grid data and larger 2-adic computational checks**. It is not claimed as a complete theorem for all odd rectangles.
 
-For even \(n\), the report proves
+### 3. Fibonacci formula for $2 \times n$ grids
+
+For even $n$, the report proves
 
 $$
 L(2,n)=F_{n+1},
 $$
 
-where \(F_k\) is the \(k\)-th Fibonacci number. The proof reduces the two-row system to a one-dimensional recurrence and then rewrites the resulting expressions using Fibonacci and Lucas identities.
+where $F_k$ is the $k$-th Fibonacci number. The proof reduces the two-row system to a one-dimensional recurrence and rewrites the resulting expressions using Fibonacci and Lucas identities.
 
-### 4. The \(m=3\) spike case
+### 4. The $m=3$ spike case
 
-For odd \(n\), the exact data displays spikes when \(n\equiv3\pmod 8\). The report proves the implication
+For odd $n$, the exact data displays spikes when $n\equiv3\pmod 8$. The report proves
 
 $$
 n\equiv3\pmod 8
@@ -115,37 +127,44 @@ n\equiv3\pmod 8
 \nu_2(L(3,n))=4.
 $$
 
-The argument uses:
+The proof uses:
 
-- symmetry reduction of the \(3\times n\) system;
-- an encoding in \(\mathbb{Q}(\sqrt{2})\);
+- symmetry reduction of the $3\times n$ system;
+- an encoding in the field $\mathbb{Q}(\sqrt{2})$;
 - continuant and Chebyshev polynomials;
-- valuation calculations in \(\mathbb{Q}_2(\sqrt{2})\); and
+- valuation calculations in $\mathbb{Q}_2(\sqrt{2})$; and
 - matching upper and lower bounds for the required power of two.
 
-## Computational Approaches
+## Computational Methods
 
 ### Exact rational computation
 
-The Mathematica notebooks construct \(A_{m,n}\), solve \(A_{m,n}w=\mathbf{1}\) exactly over \(\mathbb{Q}\), extract the reduced denominators, and compute
+The Mathematica notebooks construct $A_{m,n}$ and solve
 
 $$
-L(m,n)=\operatorname{lcm}(q_1,\ldots,q_{mn}).
+A_{m,n}w=\mathbf{1}
 $$
 
-This is the primary method used for the reported small-grid values.
+exactly over $\mathbb{Q}$. If the reduced denominators of the coordinates are $q_1,\ldots,q_{mn}$, then
+
+$$
+L(m,n)=\mathrm{lcm}(q_1,\ldots,q_{mn}).
+$$
+
+The value $\nu_2(L(m,n))$ is then extracted from the exact integer $L(m,n)$. This exact method is the primary source of the values reported for the smaller grids.
 
 ### 2-adic modular experiments
 
-The Python scripts work modulo \(2^K\), with \(K=4096\) in the current implementation. They track odd unit parts and powers of two separately, allowing larger cases to be explored without constructing the full exact rational solution.
+The Python scripts perform calculations modulo $2^K$, with $K=4096$ in the current implementation. The scripts track odd unit parts and powers of two separately, allowing larger cases to be explored without constructing the complete rational solution.
 
-These modular computations are intended as **experimental consistency checks and visualization tools**. Because a matrix can fail to be invertible modulo \(2^K\), modular output should not be treated automatically as a proof of an exact rational denominator valuation.
+The modular programs are intended as **experimental consistency checks and visualization tools**. A matrix may fail to be invertible modulo $2^K$, so modular output should not automatically be interpreted as a proof of an exact rational denominator valuation.
 
 ## Repository Structure
 
 ```text
 Sandpile-Group-2Adic-Invariant/
 ├── README.md
+├── LICENSE
 ├── docs/
 │   ├── 01_Assignment_Prompt.pdf
 │   └── 02_Final_Research_Report.pdf
@@ -162,15 +181,24 @@ Sandpile-Group-2Adic-Invariant/
     └── heatmaps/
 ```
 
-### File guide
+## File Guide
 
-- `01_laplacian_exact_solver.nb`: interactively constructs the reduced Laplacian and solves the system exactly.
-- `02_example_3x5_grid.nb`: provides a compact \(3\times5\) worked example.
-- `03_invariant_valuation_analysis.nb`: computes \(L(m,n)\), extracts \(\nu_2(L)\), and checks square cases.
-- `04_valuation_data_tables.nb`: evaluates all ordered odd pairs from \(\{3,5,7,9,11,13,15\}\) and produces a formatted data table.
-- `padic_modular_solver.py`: performs experimental 2-adic modular calculations and data export.
-- `heatmap_generator.py`: generates spatial heatmaps of local denominator valuations.
-- `02_Final_Research_Report.pdf`: contains the definitions, computed tables, conjecture, proofs, and methodological discussion.
+### Documentation
+
+- `docs/01_Assignment_Prompt.pdf` contains the original project statement.
+- `docs/02_Final_Research_Report.pdf` contains the definitions, computed tables, conjecture, proofs, and computational methodology.
+
+### Mathematica notebooks
+
+- `01_laplacian_exact_solver.nb` interactively constructs the reduced Laplacian and solves the system exactly.
+- `02_example_3x5_grid.nb` provides a compact worked example for the $3\times5$ grid.
+- `03_invariant_valuation_analysis.nb` computes $L(m,n)$, extracts $\nu_2(L(m,n))$, and checks the odd-square formula.
+- `04_valuation_data_tables.nb` evaluates all ordered odd pairs from $\{3,5,7,9,11,13,15\}$ and produces a formatted table.
+
+### Python scripts
+
+- `padic_modular_solver.py` performs experimental 2-adic modular calculations and data extraction.
+- `heatmap_generator.py` generates heatmaps of local 2-adic denominator valuations.
 
 ## Requirements
 
@@ -208,7 +236,7 @@ python -m pip install numpy matplotlib pandas
 3. Use `02_example_3x5_grid.nb` for a small reproducible example.
 4. Use `04_valuation_data_tables.nb` to regenerate the table for odd side lengths from 3 to 15.
 
-The interactive notebook requests values of \(m\) and \(n\). Canceling an input dialog leaves `$Canceled` in the symbolic expression, so numerical dimensions should be entered before the remaining cells are evaluated.
+The interactive notebook requests numerical values of $m$ and $n$. Canceling an input dialog leaves `$Canceled` in the symbolic expression, so both dimensions should be entered before the remaining cells are evaluated.
 
 ### Python workflow
 
@@ -218,29 +246,29 @@ From the repository root, run:
 python src/python/padic_modular_solver.py
 ```
 
-or
+To generate a heatmap, run:
 
 ```bash
 python src/python/heatmap_generator.py
 ```
 
-Generated CSV or image files should be stored under `data/` as appropriate. Check the configuration variables near the top of each script before running a large grid.
+Check the configuration variables near the beginning of each script before running a large grid. Generated CSV files and images should be stored under `data/` in the appropriate subdirectory.
 
 ## Reproducibility Notes
 
-- Exact rational arithmetic is required when determining \(L(m,n)\). Floating-point solutions do not reliably preserve denominator information.
-- The exact method becomes expensive as \(mn\) grows because intermediate integers can become very large.
-- The modular solver is useful for testing predicted 2-adic behavior, but its results should be cross-checked against exact arithmetic whenever feasible.
-- The reported rectangular formula remains conjectural outside the cases established in the report.
+- Exact rational arithmetic is required to determine $L(m,n)$. Floating-point solutions do not reliably preserve denominator information.
+- Exact computation becomes expensive as $mn$ grows because intermediate numerators and denominators can become very large.
+- The modular solver is useful for testing predicted 2-adic behavior, but its output should be compared with exact arithmetic whenever feasible.
+- The general rectangular formula remains conjectural outside the cases proved in the report.
 
 ## Documentation
 
-The full mathematical discussion is available in:
+The complete mathematical discussion is available in:
 
 - [`docs/01_Assignment_Prompt.pdf`](docs/01_Assignment_Prompt.pdf)
 - [`docs/02_Final_Research_Report.pdf`](docs/02_Final_Research_Report.pdf)
 
-The final report includes the principal data table, verification of the odd-square pattern, the proposed rectangular formula, the Fibonacci proof for \(2\times n\), the proof of the \(m=3\) spike case, and heatmap-based computational observations.
+The final report includes the main data table, verification of the odd-square pattern, the conjectural rectangular formula, the Fibonacci proof for $2\times n$, the proof of the $m=3$ spike case, and heatmap-based computational observations.
 
 ## Citation
 
@@ -248,10 +276,17 @@ If this repository is useful in academic work, please cite the accompanying repo
 
 ```bibtex
 @misc{he_sandpile_2adic,
-  author       = {Hankun He},
-  title        = {2-Adic Valuations of a Sandpile Group Invariant on Wired Rectangular Grids},
-  institution  = {Guangdong Technion-Israel Institute of Technology},
-  note         = {Research project and accompanying software}
+  author      = {Hankun He},
+  title       = {2-Adic Valuations of a Sandpile Group Invariant on Wired Rectangular Grids},
+  institution = {Guangdong Technion-Israel Institute of Technology},
+  note        = {Research project and accompanying software}
 }
 ```
 
+## License
+
+See the [`LICENSE`](LICENSE) file for the license applied to this repository.
+
+## Project Status
+
+This repository records a completed student research project together with its supporting computational materials. The general odd-rectangle formula is an experimentally supported conjecture, while the specific proofs described above are presented in the final research report.
