@@ -5,6 +5,8 @@ Computational and algebraic study of a denominator invariant arising from the di
 **Author:** Hankun He (何韩坤)  
 **Institution:** Guangdong Technion-Israel Institute of Technology
 
+> **Status (December 2026).** This repository records the project as it stood in spring 2026, and the statements below describe that stage. The work has since been extended in a manuscript. A link to the preprint will be added once it is publicly available.
+
 ## Overview
 
 Let $A_{m,n}$ denote the reduced Laplacian of the wired $m \times n$ rectangular grid. For the all-ones vector $\mathbf{1}$, consider the exact rational solution
